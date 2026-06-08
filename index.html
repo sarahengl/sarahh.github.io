@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Taschenrechner</title>
+
+<style>
+body {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#e6e6e6;
+    font-family:Arial;
+}
+
+.calc {
+    width:300px;
+    background:#222;
+    padding:15px;
+    border-radius:12px;
+}
+
+.display {
+    height:60px;
+    background:black;
+    color:white;
+    font-size:26px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    padding:10px;
+    overflow-x:auto;
+    margin-bottom:10px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:6px;
+}
+
+button {
+    height:55px;
+    font-size:18px;
+    border:none;
+    cursor:pointer;
+    border-radius:8px;
+    color:white;
+}
+
+/* 🔥 JEDE TASTE EIGENE FARBE */
+button:nth-child(1) { background:#e74c3c; }
+button:nth-child(2) { background:#3498db; }
+button:nth-child(3) { background:#2ecc71; }
+button:nth-child(4) { background:#f1c40f; }
+
+button:nth-child(5) { background:#9b59b6; }
+button:nth-child(6) { background:#1abc9c; }
+button:nth-child(7) { background:#e67e22; }
+button:nth-child(8) { background:#ff66cc; }
+
+button:nth-child(9) { background:#ff4757; }
+button:nth-child(10) { background:#2ed573; }
+button:nth-child(11) { background:#3742fa; }
+button:nth-child(12) { background:#ffa502; }
+
+button:nth-child(13) { background:#70a1ff; }
+button:nth-child(14) { background:#2f3542; }
+button:nth-child(15) { background:#00cec9; }
+button:nth-child(16) { background:#ff9f43; }
+
+button:hover {
+    filter: brightness(1.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="calc">
+    <div id="display" class="display"></div>
+
+    <div class="grid">
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('/')">÷</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('*')">×</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('-')">−</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="clearAll()">C</button>
+        <button onclick="calc()">=</button>
+        <button onclick="press('+')">+</button>
+    </div>
+</div>
+
+<script>
+let expr = "";
+
+function press(val) {
+    expr += val;
+    render();
+}
+
+function clearAll() {
+    expr = "";
+    render();
+}
+
+function calc() {
+    try {
+        let result = expr.replaceAll("×","*").replaceAll("÷","/");
+        expr = eval(result).toString();
+    } catch {
+        expr = "Error";
+    }
+    render();
+}
+
+function render() {
+    document.getElementById("display").textContent = expr;
+}
+</script>
+
+</body>
+</html>
